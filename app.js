@@ -129,7 +129,7 @@
           backgroundColor: top.map((_, i) => i === top.length - 1 ? PALETTE.primary : PALETTE.primaryLite),
           borderRadius: 4,
           barThickness: 'flex',
-          maxBarThickness: 22
+          maxBarThickness: 46
         }]
       },
       options: {
@@ -215,7 +215,8 @@
       }
     };
     if (donutChart) donutChart.destroy();
-    donutChart = new Chart(document.getElementById('donut-chart'), cfg);
+    const donutEl = document.getElementById('donut-chart');
+    if (donutEl) donutChart = new Chart(donutEl, cfg);
   }
 
   function renderScatter() {
@@ -273,7 +274,8 @@
       }
     };
     if (scatterChart) scatterChart.destroy();
-    scatterChart = new Chart(document.getElementById('scatter-chart'), cfg);
+    const scatterEl = document.getElementById('scatter-chart');
+    if (scatterEl) scatterChart = new Chart(scatterEl, cfg);
   }
 
   // ---------- Table ----------
@@ -306,6 +308,7 @@
     });
 
     const tbody = document.getElementById('table-body');
+    if (!tbody) return;
     const rank = (i) => `<td class="num rank-cell">${i + 1}</td>`;
     tbody.innerHTML = display.map((r, i) => `
       <tr>
@@ -323,9 +326,11 @@
     `).join('');
 
     // titles
-    document.getElementById('table-title').textContent =
+    const tt = document.getElementById('table-title');
+    if (tt) tt.textContent =
       state.view === 'importer' ? 'U.S. Importer Detail' : 'Norwegian Exporter Detail';
-    document.getElementById('th-counterpart').textContent =
+    const thc = document.getElementById('th-counterpart');
+    if (thc) thc.textContent =
       state.view === 'importer' ? 'Primary Norwegian Exporter' : 'Primary U.S. Importer';
   }
 
@@ -385,7 +390,8 @@
     });
   });
 
-  document.getElementById('table-search').addEventListener('input', (e) => {
+  const tableSearch = document.getElementById('table-search');
+  if (tableSearch) tableSearch.addEventListener('input', (e) => {
     state.search = e.target.value;
     renderTable();
   });

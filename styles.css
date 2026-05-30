@@ -155,7 +155,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
 .chart-header h2 { font-size: 17px; }
 .chart-subtitle { font-size: 12px; color: var(--text-muted); display: block; margin-top: 2px; }
 .chart-wrap { position: relative; height: 360px; }
-.chart-wrap-tall { height: 420px; }
+.chart-wrap-tall { height: 640px; }
 
 /* ---------- Table ---------- */
 .table-card {
